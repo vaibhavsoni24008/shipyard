@@ -21,7 +21,7 @@ export default function Home() {
       </section>
 
       <section className="product-grid" aria-label="Product catalog">
-        {products.map((product) => (
+        {products.map((product, index) => (
           <Link
             className="product-card"
             href={`/products/${product.id}`}
@@ -34,6 +34,7 @@ export default function Home() {
                 width={640}
                 height={800}
                 sizes="(max-width: 560px) 50vw, (max-width: 900px) 42vw, 280px"
+                priority={index === 0}
               />
             </div>
             <div className="product-meta">
