@@ -4,8 +4,10 @@ Shipyard is a static product catalog built with Next.js. It uses typed product d
 
 ## Live site
 
+- [Public GitHub repository](https://github.com/vaibhavsoni24008/shipyard)
 - [https://vaibhavsoni24008.github.io/shipyard/](https://vaibhavsoni24008.github.io/shipyard/)
-- Lighthouse Mobile Performance: 100
+- Lighthouse Mobile Performance: **99** (Chrome Lighthouse, Mobile, against the deployed GitHub Pages URL)
+- [Lighthouse report screenshot](docs/lighthouse-score.png)
 
 ## Run locally
 
