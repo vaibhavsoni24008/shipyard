@@ -1,5 +1,12 @@
+import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { products } from "@/data/products";
+
+export const metadata: Metadata = {
+  title: "Shipyard Goods | Everyday Objects",
+  description: "Explore useful, considered goods for everyday travel.",
+};
 
 export default function Home() {
   return (
@@ -20,12 +27,14 @@ export default function Home() {
             href={`/products/${product.id}`}
             key={product.id}
           >
-            <div
-              className="product-art"
-              style={{ backgroundColor: product.accent }}
-              aria-hidden="true"
-            >
-              <span>{product.icon}</span>
+            <div className="product-art" style={{ backgroundColor: product.accent }}>
+              <Image
+                src={product.image}
+                alt={`${product.name} product image`}
+                width={640}
+                height={800}
+                sizes="(max-width: 560px) 50vw, (max-width: 900px) 42vw, 280px"
+              />
             </div>
             <div className="product-meta">
               <div>

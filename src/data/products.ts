@@ -7,6 +7,7 @@ export type Product = {
   details: string[];
   accent: string;
   icon: string;
+  image: string;
 };
 
 export const products: Product[] = [
@@ -19,6 +20,7 @@ export const products: Product[] = [
     details: ["Heavyweight recycled canvas", "Interior zip pocket", "Fits a 16-inch laptop"],
     accent: "#dbe8d2",
     icon: "HT",
+    image: "/products/harbor-tote.svg",
   },
   {
     id: "deck-lamp",
@@ -29,6 +31,7 @@ export const products: Product[] = [
     details: ["Powder-coated aluminum", "Three brightness levels", "USB-C powered"],
     accent: "#f4dfb9",
     icon: "DL",
+    image: "/products/deck-lamp.svg",
   },
   {
     id: "tideline-watch",
@@ -39,6 +42,7 @@ export const products: Product[] = [
     details: ["Japanese quartz movement", "Sapphire-coated crystal", "5 ATM water resistance"],
     accent: "#bdd9df",
     icon: "TW",
+    image: "/products/tideline-watch.svg",
   },
   {
     id: "captains-mug",
@@ -49,6 +53,7 @@ export const products: Product[] = [
     details: ["14-ounce capacity", "Hand-applied glaze", "Dishwasher safe"],
     accent: "#d8c9ef",
     icon: "CM",
+    image: "/products/captains-mug.svg",
   },
   {
     id: "pilot-notebook",
@@ -59,6 +64,7 @@ export const products: Product[] = [
     details: ["192 recycled pages", "Lay-flat binding", "Ribbon bookmark"],
     accent: "#ebc2b7",
     icon: "PN",
+    image: "/products/pilot-notebook.svg",
   },
   {
     id: "shoreline-throw",
@@ -69,6 +75,7 @@ export const products: Product[] = [
     details: ["Organic cotton blend", "Fringed edge", "Machine washable"],
     accent: "#bfcfe8",
     icon: "ST",
+    image: "/products/shoreline-throw.svg",
   },
   {
     id: "dock-bottle",
@@ -79,6 +86,7 @@ export const products: Product[] = [
     details: ["20-ounce capacity", "Leakproof loop lid", "BPA-free stainless steel"],
     accent: "#cfdfca",
     icon: "DB",
+    image: "/products/dock-bottle.svg",
   },
   {
     id: "signal-bag",
@@ -89,6 +97,7 @@ export const products: Product[] = [
     details: ["Weather-resistant shell", "Padded tablet sleeve", "Magnetic key clip"],
     accent: "#e1d4bd",
     icon: "SB",
+    image: "/products/signal-bag.svg",
   },
 ];
 

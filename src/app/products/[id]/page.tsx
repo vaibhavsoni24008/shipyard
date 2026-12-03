@@ -1,28 +1,33 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import Image from "next/image";
 import { getProduct, products } from "@/data/products";
+import LazyReviews from "@/components/LazyReviews";
 
 export function generateStaticParams() {
-  return products.map((product) => ({ slug: product.id }));
+  return products.map((product) => ({ id: product.id }));
 }
 
 export async function generateMetadata({
   params,
-}: PageProps<"/products/[slug]">): Promise<Metadata> {
-  const { slug } = await params;
-  const product = getProduct(slug);
+}: PageProps<"/products/[id]">): Promise<Metadata> {
+  const { id } = await params;
+  const product = getProduct(id);
 
   return {
     title: product ? `${product.name} | Shipyard Goods` : "Product not found",
+    description: product
+      ? product.description
+      : "This Shipyard Goods product could not be found.",
   };
 }
 
 export default async function ProductPage({
   params,
-}: PageProps<"/products/[slug]">) {
-  const { slug } = await params;
-  const product = getProduct(slug);
+}: PageProps<"/products/[id]">) {
+  const { id } = await params;
+  const product = getProduct(id);
 
   if (!product) {
     notFound();
@@ -36,7 +41,14 @@ export default async function ProductPage({
           style={{ backgroundColor: product.accent }}
           aria-label={`${product.name} product preview`}
         >
-          <span aria-hidden="true">{product.icon}</span>
+          <Image
+            src={product.image}
+            alt={`${product.name} product image`}
+            width={640}
+            height={800}
+            sizes="(max-width: 900px) 92vw, 48vw"
+            priority
+          />
         </div>
 
         <div className="detail-copy">
@@ -55,6 +67,7 @@ export default async function ProductPage({
           <button className="shop-button" type="button">
             Add to bag
           </button>
+          <LazyReviews productName={product.name} />
         </div>
       </div>
     </main>

@@ -69,6 +69,12 @@ main {
   transition: transform 180ms ease;
 }
 
+.product-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .product-card:hover .product-art {
   transform: translateY(-4px);
 }
@@ -122,6 +128,13 @@ main {
   min-height: 620px;
   display: grid;
   place-items: center;
+  overflow: hidden;
+}
+
+.detail-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .detail-art span {
@@ -187,6 +200,39 @@ main {
   color: #fff;
   font: inherit;
   cursor: pointer;
+}
+
+.reviews {
+  margin-top: 48px;
+  padding-top: 28px;
+  border-top: 1px solid #d8d9ce;
+}
+
+.reviews h2 {
+  margin: 0 0 18px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2rem;
+  font-weight: 400;
+}
+
+.reviews blockquote {
+  margin: 0;
+  color: #5e706c;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.35rem;
+  line-height: 1.45;
+}
+
+.reviewer,
+.reviews-loading {
+  margin: 16px 0 0;
+  color: #71817d;
+  font-size: 0.85rem;
+}
+
+.reviews-loading {
+  min-height: 180px;
+  padding-top: 48px;
 }
 
 @media (max-width: 900px) {
